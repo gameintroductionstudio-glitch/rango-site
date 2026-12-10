@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پنل مدیریت رنگو</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:Vazirmatn;src:url(/fonts/Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#fff7ee;--card:#fff;--ink:#3b2233;--mute:#86606c;--ter:#ee3f64;--line:rgba(190,80,100,.2);--g:linear-gradient(135deg,#ff8a1f,#ff5a5f 52%,#ff3d86);--ok:#1f9d6b;--sh:0 6px 20px rgba(150,50,80,.1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#231420;--card:#33202f;--ink:#fff1e6;--mute:#e0bcc6;--line:rgba(255,180,200,.2);--ok:#4fd1a0;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.9 Vazirmatn,Tahoma,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+header{display:flex;align-items:center;gap:10px;padding:10px 4%;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.lg{width:38px;height:38px;border-radius:12px;background:var(--g);display:grid;place-items:center;color:#fff8ec;font:800 22px/1 Tahoma,sans-serif}
+header b{font-size:17px}header .sp{margin-inline-start:auto}
+.wrap{max-width:960px;margin:auto;padding:0 4%}
+#nav{display:flex;gap:8px;padding:14px 0;overflow-x:auto}
+.tab,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 18px;border-radius:99px;cursor:pointer;font:inherit;white-space:nowrap}
+.tab.on,.chip.on{background:var(--g);color:#fff;border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.grid4 .card{margin:0}
+.num{font-size:28px;font-weight:800;line-height:1.5;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu{color:var(--mute);font-size:14px}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{padding:0 12px;border-radius:99px;font-size:12.5px;background:var(--line)}
+.s-new{background:#ffe3a3;color:#7a4a00}.s-doing{background:#ffd0dc;color:#8a1236}.s-done{background:#c8f1de;color:#0b5c3c}.s-canceled{background:#ddd;color:#555}
+.star{color:#ffb627}
+label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:8px}
+input,select,textarea{width:100%;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #ffb627;outline-offset:1px}
+.btn{border:0;cursor:pointer;font:inherit;padding:7px 20px;border-radius:99px;background:var(--g);color:#fff}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}.btn.d{background:none;color:var(--ter);border:1px solid var(--ter)}
+.acts{display:flex;gap:8px;align-items:center;margin-top:10px}.acts select{width:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+#login{min-height:90vh;display:grid;place-items:center;padding:16px}
+#login .card{width:min(380px,100%);text-align:center}
+.err{color:var(--ter);min-height:24px;font-size:14px}
+.demo{background:#fff3c4;color:#6b4b00;text-align:center;padding:4px;font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);background:var(--ink);color:var(--bg);padding:8px 22px;border-radius:99px;transition:transform .35s;z-index:9}#toast.show{transform:translate(-50%,0)}
+a{color:var(--ter)}
+</style>
+</head>
+<body>
+<div id="login"><form class="card" id="lf"><div class="lg" style="margin:0 auto 10px;width:56px;height:56px;font-size:34px;border-radius:18px">R</div>
+<h2 style="margin:0">پنل مدیریت رنگو</h2><p class="mu">برای ورود، رمز مدیریت را وارد کنید</p>
+<input type="password" id="pw" autocomplete="current-password" placeholder="رمز عبور" style="text-align:center" dir="ltr"><div class="err" id="le"></div>
+<button class="btn" style="width:100%">ورود</button></form></div>
+
+<div id="app" hidden>
+<div class="demo" id="demo" hidden>حالت نمایشی: سرور وصل نیست و تغییرات فقط در همین مرورگر می‌ماند.</div>
+<header><div class="lg">R</div><b>پنل رنگو</b><span class="sp"></span><a href="/" target="_blank" rel="noopener" class="mu">دیدن سایت</a><button class="btn o" data-a="out">خروج</button></header>
+<div class="wrap"><div id="nav"><button class="tab on" data-t="dash">داشبورد</button><button class="tab" data-t="orders">سفارش‌ها</button><button class="tab" data-t="svc">خدمت‌ها و قیمت</button><button class="tab" data-t="rev">نظرها</button></div><div id="v"></div></div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fa=n=>(+n||0).toLocaleString('fa-IR'),
+en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),
+ST={new:'جدید',doing:'در حال انجام',done:'تحویل شد',canceled:'لغو شد'},
+ss={g(k){try{return sessionStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}},
+lk=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+stars=n=>{n=Math.min(5,Math.max(0,n|0));return '★'.repeat(n)+'☆'.repeat(5-n)};
+let tok=ss.g('t')||'',demo=false,D={services:[],orders:[],reviews:[]},SV=[],tab='dash',flt='all',tt;
+const seed=()=>({services:[['روتوش پرتره حرفه‌ای','۲ تا ۳ روز',350000],['رنگ و نور','۱ تا ۲ روز',220000],['ترمیم عکس‌های کهنه','۴ تا ۶ روز',480000],['ترکیب هنری و طراحی جلد','۵ تا ۷ روز',650000]].map((x,i)=>({id:'s'+i,title:x[0],desc:'',time:x[1],price:x[2],active:true})),
+orders:[{id:'o1',at:Date.now()-36e5,status:'new',service:'رنگ و نور',name:'مریم احمدی',phone:'09121234567',email:'maryam@example.com',link:'',file:'',note:'عکس سفر شمال است.'},{id:'o2',at:Date.now()-864e5,status:'doing',service:'ترمیم عکس‌های کهنه',name:'امیر کاظمی',phone:'09351112233',email:'',link:'https://example.com/photo',file:'',note:''}],
+reviews:[{id:'r1',at:Date.now()-72e5,name:'سارا نوری',service:'روتوش پرتره حرفه‌ای',rating:5,text:'سریع و دقیق بود، ممنونم.',approved:false}]});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+async function api(m,u,b){
+ if(demo){const[,,c,id]=u.split('/');
+  if(m=='PUT'&&c=='services')D.services=b;
+  else if(m=='PATCH'){Object.assign(D[c].find(i=>i.id==id),b)}
+  else if(m=='DELETE')D[c]=D[c].filter(i=>i.id!=id);
+  ls('rg_demo_admin',D);return D}
+ const r=await fetch('/api'+u,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
+ if(r.status==401){out();throw 0}if(!r.ok)throw 0;return r.json()}
+async function act(m,u,b){await api(m,u,b);D=await api('GET','/admin/data');render()}
+async function load(){try{D=await api('GET','/admin/data');render()}catch(e){out()}}
+function start(){$('#login').hidden=true;$('#app').hidden=false;$('#demo').hidden=!demo;tab='dash';load()}
+function out(){tok='';ss.s('t',null);$('#app').hidden=true;$('#login').hidden=false}
+$('#lf').onsubmit=async e=>{e.preventDefault();const pw=$('#pw').value,er=$('#le');er.textContent='';
+ try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  if(r.ok){tok=(await r.json()).token;ss.s('t',tok);demo=false;$('#pw').value='';return start()}
+  if(r.status==401)return er.textContent='رمز اشتباه است.';
+  if(r.status==429)return er.textContent='تلاش زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.';
+  throw 0}catch(x){if(pw!='demo')return er.textContent='به سرور وصل نشدیم. برای دیدن حالت نمایشی، رمز demo را بزنید.';demo=true;D=lk('rg_demo_admin')||seed();start()}};
+const oc=o=>`<div class="card"><div class="top"><b>${E(o.name)}</b><a href="tel:${E(o.phone)}" dir="ltr">${E(o.phone)}</a><span class="badge s-${E(o.status)}">${ST[o.status]||E(o.status)}</span></div><div class="mu">${E(o.service)} · ${new Date(o.at).toLocaleString('fa-IR')}${o.email?' · '+E(o.email):''}</div>${o.link?`<div>${/^https?:\/\//.test(o.link)?`<a href="${E(o.link)}" target="_blank" rel="noopener noreferrer">${E(o.link)}</a>`:E(o.link)}</div>`:''}${o.file?`<div class="mu">نام فایل: ${E(o.file)}</div>`:''}${o.note?`<p>${E(o.note)}</p>`:''}<div class="acts"><select data-a="st" data-id="${E(o.id)}">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k==o.status?' selected':''}>${v}</option>`).join('')}</select><button class="btn d" data-a="del" data-c="orders" data-id="${E(o.id)}">حذف</button></div></div>`;
+function vDash(){const c=s=>D.orders.filter(o=>o.status==s).length,pr=D.reviews.filter(r=>!r.approved).length,rev=D.orders.filter(o=>o.status=='done').reduce((a,o)=>a+((D.services.find(s=>s.title==o.service)||{}).price||0),0);
+ return `<div class="grid4">${[['سفارش جدید',c('new')],['در حال انجام',c('doing')],['تحویل‌شده',c('done')],['نظر در انتظار تأیید',pr]].map(x=>`<div class="card"><div class="num">${fa(x[1])}</div>${x[0]}</div>`).join('')}</div><div class="card" style="margin-top:12px"><b>جمع سفارش‌های تحویل‌شده</b><div class="num">${fa(rev)} تومان</div></div><h3>تازه‌ترین سفارش‌ها</h3>${D.orders.slice(0,5).map(oc).join('')||'<p class="mu">هنوز سفارشی نیامده است.</p>'}`}
+function vOrders(){const L=D.orders.filter(o=>flt=='all'||o.status==flt);return `<div class="chips">${[['all','همه'],...Object.entries(ST)].map(([k,v])=>`<button class="chip${k==flt?' on':''}" data-a="flt" data-k="${k}">${v}</button>`).join('')}</div>${L.map(oc).join('')||'<p class="mu">سفارشی در این بخش نیست.</p>'}`}
+function vSvc(){return SV.map((s,i)=>`<div class="card"><div class="two"><label>عنوان<input data-i="${i}" data-f="title" value="${E(s.title)}"></label><label>زمان تحویل<input data-i="${i}" data-f="time" value="${E(s.time)}"></label><label>قیمت (تومان)<input data-i="${i}" data-f="price" inputmode="numeric" value="${E(s.price)}"></label><label>نمایش در سایت<br><input type="checkbox" data-i="${i}" data-f="active"${s.active!==false?' checked':''} style="width:22px;height:22px"></label></div><label>توضیح کوتاه<textarea rows="2" data-i="${i}" data-f="desc">${E(s.desc)}</textarea></label><button class="btn d" data-a="rmsvc" data-i="${i}">حذف</button></div>`).join('')+`<div class="acts"><button class="btn o" data-a="addsvc">+ خدمت تازه</button><button class="btn" data-a="savesvc">ذخیره‌ی تغییرات</button></div>`}
+function vRev(){const L=[...D.reviews].sort((a,b)=>a.approved-b.approved||b.at-a.at);return L.map(r=>`<div class="card"><div class="top"><b>${E(r.name)}</b><span class="star">${stars(r.rating)}</span><span class="badge ${r.approved?'s-done':'s-new'}">${r.approved?'منتشر شده':'در انتظار تأیید'}</span></div><div class="mu">${E(r.service)}</div><p>«${E(r.text)}»</p><div class="acts"><button class="btn o" data-a="rv" data-id="${E(r.id)}" data-v="${r.approved?0:1}">${r.approved?'پنهان کن':'تأیید و انتشار'}</button><button class="btn d" data-a="del" data-c="reviews" data-id="${E(r.id)}">حذف</button></div></div>`).join('')||'<p class="mu">هنوز نظری ثبت نشده است.</p>'}
+function render(){document.querySelectorAll('#nav .tab').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#v').innerHTML=({dash:vDash,orders:vOrders,svc:vSvc,rev:vRev})[tab]()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a],[data-t]');if(!b)return;const d=b.dataset;
+ if(d.t){tab=d.t;if(tab=='svc')SV=JSON.parse(JSON.stringify(D.services));return render()}
+ if(d.a=='st')return;
+ if(b.classList.contains('d')&&!d.arm){d.arm=1;b.textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{delete d.arm;b.textContent='حذف'},3000);return}
+ try{
+  if(d.a=='flt'){flt=d.k;render()}
+  else if(d.a=='del')await act('DELETE',`/admin/${d.c}/${d.id}`)
+  else if(d.a=='rv')await act('PATCH',`/admin/reviews/${d.id}`,{approved:d.v=='1'})
+  else if(d.a=='addsvc'){SV.push({id:'s'+Date.now(),title:'خدمت تازه',desc:'',time:'',price:0,active:true});render()}
+  else if(d.a=='rmsvc'){SV.splice(+d.i,1);render()}
+  else if(d.a=='savesvc'){await act('PUT','/admin/services',SV);toast('ذخیره شد ✓')}
+  else if(d.a=='out')out()
+ }catch(x){toast('خطا؛ دوباره تلاش کنید')}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.a=='st'){try{await act('PATCH','/admin/orders/'+t.dataset.id,{status:t.value});toast('وضعیت سفارش به‌روز شد ✓')}catch(x){toast('خطا؛ دوباره تلاش کنید')}}});
+document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null||!t.dataset.f)return;SV[i][t.dataset.f]=t.type=='checkbox'?t.checked:t.dataset.f=='price'?(+en(t.value)||0):t.value});
+if(tok)start();
+</script>
+</body>
+</html>

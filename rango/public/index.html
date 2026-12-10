@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رنگو | استودیو روتوش و ویرایش عکس</title>
+<meta name="claude:search" content="Rango (رنگو) is a Persian RTL website for a photo retouching and Photoshop studio. Visitors browse services with prices in Toman, a portfolio gallery with lightbox, a before/after slider, reviews, an order form and a login/sign-up modal. Warm saffron, amber and ivory look. Also known as a photo editing studio landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>@font-face{font-family:Vazirmatn;src:url(/fonts/Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
+<style>
+:root{--bg:#fff7ee;--bg2:#ffe6d5;--card:rgba(255,255,255,.86);--ink:#3b2233;--mute:#86606c;--saf:#ffb627;--amb:#ff8a1f;--ter:#ee3f64;--cop:#d6336c;--mint:#2ec4b6;--line:rgba(190,80,100,.18);--sh:0 2px 4px rgba(150,50,80,.06),0 8px 18px rgba(150,50,80,.08),0 24px 44px rgba(255,90,110,.12);--g:linear-gradient(135deg,#ff8a1f,#ff5a5f 52%,#ff3d86);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231420;--bg2:#2f1a2b;--card:rgba(80,44,66,.84);--ink:#fff1e6;--mute:#e0bcc6;--line:rgba(255,180,200,.18)}}
+:root[data-theme="dark"]{--bg:#231420;--bg2:#2f1a2b;--card:rgba(80,44,66,.84);--ink:#fff1e6;--mute:#e0bcc6;--line:rgba(255,180,200,.18)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.9 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{margin:0;line-height:1.5}a{color:inherit;text-decoration:none}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:3px;width:100%;transform:scaleX(0);transform-origin:right;background:var(--g);z-index:70;will-change:transform}
+.orb{position:fixed;border-radius:50%;opacity:.5;z-index:-1;pointer-events:none;will-change:translate}
+.o1{width:460px;height:460px;background:radial-gradient(circle,var(--saf),transparent 68%);top:2%;right:-140px}.o2{width:420px;height:420px;background:radial-gradient(circle,var(--ter),transparent 68%);bottom:2%;left:-130px}.o3{width:320px;height:320px;background:radial-gradient(circle,var(--mint),transparent 68%);top:44%;left:30%;opacity:.35}
+@keyframes drift{0%,100%{translate:0 0}33%{translate:26px -18px}66%{translate:-18px 22px}}
+.orb{animation:drift 16s ease-in-out infinite}.o2{animation-duration:21s;animation-delay:-7s}.o3{animation-duration:18s;animation-delay:-3s}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:14px;padding:10px 5%;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px}
+.lgo{transition:transform .5s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 4px 8px rgba(255,90,110,.3))}.logo:hover .lgo{transform:rotate(-10deg) scale(1.08)}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-weight:500}nav a:hover{color:var(--ter)}
+.btn{border:0;cursor:pointer;font:500 15px Vazirmatn,Tahoma,sans-serif;padding:9px 20px;border-radius:99px;background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(255,90,110,.3);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,90,110,.4)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+section{padding:80px 5%;max-width:1180px;margin:auto}
+.hd{text-align:center;margin-bottom:34px}.hd h2{font-size:30px;font-weight:800}.hd p{color:var(--mute);margin:6px 0 0}
+.hero{display:grid;gap:30px;grid-template-columns:1.1fr .9fr;align-items:center;min-height:78vh}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800}.hero h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:18px;max-width:520px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.frame{border-radius:28px;padding:10px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.art{display:block;width:100%;height:auto;border-radius:20px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:19px}.card p{color:var(--mute);font-size:14.5px;margin:8px 0}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:14px;color:var(--cop)}.price{font-weight:800;font-size:18px;color:var(--ter)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.tab{padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 14px Vazirmatn,Tahoma,sans-serif;transition:.25s}.tab.on{background:var(--g);color:#fff;border-color:transparent}
+.tile{cursor:pointer;padding:8px;animation:pop .45s both}.tile .art{border-radius:16px;transition:transform .4s}.tile:hover .art{transform:scale(1.04)}.tile{overflow:hidden}.tile b{display:block;padding:8px 6px 0;font-size:14px}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.cmp{direction:ltr;position:relative;aspect-ratio:4/3;max-width:640px;margin:auto;border-radius:22px;overflow:hidden;box-shadow:var(--sh);user-select:none;touch-action:pan-y}
+.cmp .l{position:absolute;inset:0}.cmp .bf{will-change:clip-path;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}.cmp .bf .art{filter:saturate(.3) contrast(.78) sepia(.35)}
+.cmp.t .bf{transition:clip-path .6s}.cmp.t .hdl{transition:left .6s}
+.cmp .art{border-radius:0;height:100%;object-fit:cover}
+.hdl{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);transform:translateX(-50%);pointer-events:none}
+.hdl::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:20px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:12px;padding:3px 12px;border-radius:99px;background:rgba(40,20,10,.6);color:#fff;font-size:13px;direction:rtl}.tag.b{left:12px}.tag.a{right:12px}
+.cap{text-align:center;color:var(--mute);margin:16px 0}
+form label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px Vazirmatn,Tahoma,sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--saf);outline-offset:1px}
+.err{color:var(--ter);font-size:13px;min-height:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.stars{display:flex;gap:2px;color:var(--saf);font-size:18px}.stars button{background:none;border:0;cursor:pointer;font-size:24px;color:var(--line);padding:0}.stars button.on{color:var(--saf)}
+.rv{display:grid;gap:20px;grid-template-columns:1.2fr .8fr;align-items:start}.rv .list{display:grid;gap:14px}
+.ok{display:none;text-align:center;padding:30px}.ok.show{display:block;animation:pop .6s both}.ok .chk{font-size:54px;animation:fl 3s infinite}
+.pv{max-width:140px;border-radius:12px;margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(30,15,6,.7);z-index:80;display:none;place-items:center;padding:16px}.ov.show{display:grid;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+.modal{background:var(--bg);border-radius:26px;padding:26px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:var(--sh);animation:pop .35s both;position:relative}
+.x{position:absolute;top:10px;left:14px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--mute)}
+#lb .modal{width:min(640px,100%)}
+footer{margin-top:40px;background:var(--bg2);border-top:1px solid var(--line);padding:40px 5% calc(24px + env(safe-area-inset-bottom,0px))}
+.fg{max-width:1180px;margin:auto;display:grid;gap:24px;grid-template-columns:1.4fr 1fr 1fr}.fg a{display:block;color:var(--mute)}.fg a:hover{color:var(--ter)}
+.cp{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:99px;z-index:90;transition:transform .4s}#toast.show{transform:translate(-50%,0)}
+.rv-in{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv-in.v{opacity:1;transform:none}
+body.studio :is(#home,#services,#gallery,#reviews,.ho){display:none}
+body:not(.studio) :is(#compare,#order){display:none}
+#compare,#order{padding-top:56px}
+.sl{display:grid;position:relative;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+.sd{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:28px 64px 50px;opacity:0;transform:scale(.98);transition:opacity .8s,transform .8s;pointer-events:none}
+.sd.on{opacity:1;transform:none;pointer-events:auto}
+.sd h3{font-size:clamp(22px,3.4vw,34px);font-weight:800;margin:10px 0}.sd p{color:var(--mute);font-size:17px;margin:0 0 16px}
+.bdg{display:inline-block;padding:2px 14px;border-radius:99px;background:var(--g);color:#fff;font-size:13px}
+.sn{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.sn button{width:10px;height:10px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;transition:.3s}.sn button.on{width:28px;background:var(--amb)}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:22px;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}.stats b{display:block;font-size:clamp(20px,4vw,34px);font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.stats span{color:var(--mute);font-size:14px}
+.qt{text-align:center;font-size:clamp(19px,3vw,30px);font-weight:500;line-height:2.1;padding:40px 4%}
+.cta{text-align:center;border-radius:28px;padding:44px 20px;background:var(--g);color:#fff;box-shadow:var(--sh)}.cta h2{font-size:30px}.cta .btn{background:#fff;color:var(--ter)}
+@keyframes vw{from{opacity:0}}main.vw{animation:vw .45s ease-out}
+body{-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+body,header,footer{transition:background-color .4s,color .4s}
+.ic{padding:7px 12px;font-size:16px;line-height:1.6}button,a{touch-action:manipulation}
+@media(max-width:800px){.sd{grid-template-columns:1fr;padding:22px 18px 50px}.ar{display:none}header{flex-wrap:wrap;gap:8px}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:16px;font-size:14px;margin:0;scrollbar-width:none}header .btn{padding:7px 14px;font-size:13.5px}header #user{margin-inline-start:auto}html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}.hero,.rv,.fg{grid-template-columns:1fr}.two{grid-template-columns:1fr}section{padding:56px 5%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ff3d86"/></linearGradient><linearGradient id="lB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8871e"/><stop offset="1" stop-color="#b5651d"/></linearGradient><symbol id="lgo" viewBox="0 0 56 56"><rect x="2" y="2" width="52" height="52" rx="16" fill="url(#lA)"/><path d="M20 42V15H29a9.5 9.5 0 0 1 0 19H20M29 34l8 8" fill="none" stroke="#fff8ec" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="14" r="2.8" fill="#ffe3a8"/></symbol></defs></svg>
+<div id="bar"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<header>
+<a href="#home" class="logo"><svg class="lgo" width="44" height="44" aria-hidden="true"><use href="#lgo"/></svg>رنگو</a>
+<nav><a href="#services">خدمت‌ها</a><a href="#gallery">نمونه‌کارها</a><a href="#reviews">نظرها</a><a href="#studio">قبل و بعد و سفارش</a></nav>
+<button class="btn o ic" id="th" aria-label="تغییر تم روشن و تاریک" title="تم روشن / تاریک">🌙</button><span id="user"><button class="btn o" id="loginBtn">ورود / عضویت</button></span>
+<a class="btn" href="#order">ثبت سفارش</a>
+</header>
+<main id="top">
+<section class="hero" id="home">
+<div><h1>لحظه‌های گذرا را به <span>اثری ماندگار</span> برگردانیم</h1>
+<p>در رنگو، به عکس‌های دوست‌داشتنی‌تان نفس تازه می‌دهیم؛ خاطره‌ای که کمرنگ شده بود، دوباره با رنگ و نور زنده می‌شود.</p>
+<div class="row"><a class="btn" href="#order">همین حالا سفارش بده</a><a class="btn o" href="#compare">جادوی قبل و بعد را ببین</a></div></div>
+<div class="frame" id="heroArt"></div>
+</section>
+
+<section class="ho" id="promo" style="padding-top:10px"><div class="sl" id="sl"></div></section>
+<section id="services"><div class="hd rv-in"><h2>خدمت‌های رنگو</h2><p>هر عکس قصه‌ای دارد؛ ما فقط کمک می‌کنیم بهتر گفته شود</p></div><div class="grid" id="svc"></div></section>
+
+<section class="ho" style="padding:20px 5%"><div class="card stats rv-in"><div><b>+۱۲۰۰</b><span>خاطره‌ی دوباره‌زنده‌شده</span></div><div><b>۴٫۹ از ۵</b><span>رضایت مشتری‌ها</span></div><div><b>۲۴ ساعت</b><span>پاسخ‌گویی گرم و صمیمی</span></div></div></section>
+<section id="gallery"><div class="hd rv-in"><h2>گلچینی از کارهای ما</h2><p>فقط برای تماشا و الهام گرفتن</p></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="pf"></div></section>
+
+<section id="compare"><div class="hd rv-in"><h2>قبل و بعد از فوتوشاپ</h2><p>دستگیره را بکشید و تفاوت را با چشم خودتان ببینید</p></div>
+<div class="tabs" id="ctabs"></div>
+<div class="cmp" id="cmp"><div class="l" id="aft"></div><div class="l bf" id="bef"></div><span class="tag b">قبل از فوتوشاپ</span><span class="tag a">بعد از فوتوشاپ</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" id="rng" aria-label="مقایسه قبل و بعد"></div>
+<p class="cap" id="cap"></p><div style="text-align:center"><button class="btn o" id="flip">ببین «قبل» چه بود ↔ «بعد»</button></div></section>
+
+<section class="ho"><div class="qt rv-in">«عکس، تنها چیزی‌ست که با گذشتنِ یک لحظه، برای همیشه می‌ماند؛ بگذار ماندنش رنگین باشد.»</div></section>
+<section id="reviews"><div class="hd rv-in"><h2>از زبان مشتری‌ها</h2><p>لبخندهایی که بهترین پاداش ماست</p></div>
+<div class="rv"><div class="list" id="rvl"></div>
+<form class="card" id="rf" novalidate><h3>تجربه‌تان را با ما بگویید</h3>
+<label>نام شما</label><input id="rn"><label>خدمتی که گرفتید</label><select id="rs"></select>
+<label>امتیاز</label><div class="stars" id="st"></div>
+<label>نظر شما</label><textarea id="rt" rows="3"></textarea><div class="err" id="re"></div><button class="btn" type="submit">ثبت نظر</button></form></div></section>
+
+<section id="order"><div class="hd rv-in"><h2>ثبت سفارش</h2><p>عکس‌تان را بفرستید؛ بقیه‌اش با ما</p></div>
+<div class="card" style="max-width:680px;margin:auto"><form id="of" novalidate>
+<label>خدمت مورد نظر</label><select id="os"></select>
+<label>تصویر شما</label><input type="file" id="of_f" accept="image/*"><img id="pv" class="pv" alt="" hidden>
+<label>یا پیوند پروژه</label><input id="ol" placeholder="https://..." dir="ltr">
+<div class="two"><div><label>نام و نام خانوادگی</label><input id="on"><div class="err"></div></div><div><label>شماره موبایل</label><input id="op" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr"><div class="err"></div></div></div>
+<label>ایمیل</label><input id="oe" dir="ltr" placeholder="you@example.com"><div class="err"></div>
+<label>چیزی که دوست دارید بدانیم</label><textarea id="ot" rows="3" placeholder="از حس و حال عکس برایمان بنویسید..."></textarea>
+<div class="err" id="oerr"></div><button class="btn" type="submit" style="width:100%">بفرست برای رنگو</button></form>
+<div class="ok" id="ook"><div class="chk">🌅</div><h3>سفارشت با عشق رسید!</h3><p id="otxt"></p><button class="btn o" id="again">سفارش تازه</button></div></div></section>
+<section class="ho"><div class="cta rv-in"><h2>خاطره‌ات منتظر رنگ است</h2><p>اولین مشاوره‌ی عکس‌تان با ما رایگان است؛ فقط بفرستید، بقیه‌اش با رنگو.</p><a class="btn" href="#order">همین حالا ثبت سفارش</a></div></section>
+</main>
+
+<footer><div class="fg"><div><div class="logo"><svg class="lgo" width="54" height="54" aria-hidden="true"><use href="#lgo"/></svg>رنگو</div><p style="color:var(--mute)">ما به خاطره‌هایتان رنگ و جان می‌دهیم؛ چون هر عکس، پنجره‌ای به روزی‌ست که دیگر برنمی‌گردد.</p></div>
+<div><b>پیوندها</b><a href="#services">خدمت‌ها</a><a href="#gallery">نمونه‌کارها</a><a href="#order">ثبت سفارش</a></div>
+<div><b>با ما در تماس باشید</b><a>hello@rango.example</a><a dir="ltr" style="text-align:right">۰۲۱-۱۲۳۴۵۶۷۸</a><a>اینستاگرام · تلگرام · پینترست</a></div></div>
+<div class="cp">© ۱۴۰۵ رنگو؛ ساخته‌شده با دل و رنگ</div></footer>
+
+<div class="ov" id="lb"><div class="modal"><button class="x" data-close>×</button><div id="lbc"></div></div></div>
+<div class="ov" id="au"><div class="modal"><button class="x" data-close>×</button>
+<div class="tabs"><button class="tab on" data-m="in">ورود</button><button class="tab" data-m="up">عضویت</button></div>
+<form id="af" novalidate><div id="anw"><label>نام شما</label><input id="an"></div>
+<label>شماره موبایل</label><input id="ap" inputmode="tel" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹"><label>ایمیل</label><input id="ae" dir="ltr">
+<div class="err" id="aerr"></div><button class="btn" id="asub" style="width:100%">ورود به رنگو</button></form></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),fa=n=>n.toLocaleString('fa-IR'),
+en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),
+store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const API=location.protocol=='file:'?null:'/api';
+function postJ(u,b){if(API)fetch(API+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})}
+let gid=0;
+function art(h,k=0){const i=++gid;return `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="نمونه تصویر"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h},100%,78%)"/><stop offset="1" stop-color="hsl(${h+40},95%,60%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${i})"/><circle cx="${290-k*20}" cy="90" r="36" fill="#fff3b0"/><circle cx="60" cy="50" r="3" fill="#fff" opacity=".85"/><circle cx="345" cy="150" r="2.4" fill="#fff" opacity=".8"/><circle cx="210" cy="40" r="2" fill="#fff" opacity=".8"/><path d="M0 220Q90 150 190 205T400 190V300H0z" fill="hsl(${h+320},62%,52%)"/><path d="M0 250Q120 200 240 245T400 230V300H0z" fill="hsl(${h+332},58%,38%)"/><circle cx="150" cy="150" r="30" fill="hsl(${h},80%,92%)"/><path d="M95 262Q100 195 150 188T205 262z" fill="hsl(${h+190},75%,48%)"/></svg>`}
+const S=[{id:'پرتره',t:'روتوش پرتره حرفه‌ای',d:'پوستی صاف‌تر از سپیده‌دم، بی‌آنکه از چهره‌تان چیزی کم شود.',tm:'۲ تا ۳ روز',p:350000},
+{id:'رنگ',t:'رنگ و نور',d:'نور را آرام‌آرام برمی‌گردانیم سر جایش، تا عکس دوباره نفس بکشد.',tm:'۱ تا ۲ روز',p:220000},
+{id:'ترمیم',t:'ترمیم عکس‌های کهنه',d:'چین‌های زمان را صاف می‌کنیم و خاطره را تازه نگه می‌داریم.',tm:'۴ تا ۶ روز',p:480000},
+{id:'هنری',t:'ترکیب هنری و طراحی جلد',d:'چند تصویر پراکنده، یک قصه‌ی واحد؛ هنری که فقط مال شماست.',tm:'۵ تا ۷ روز',p:650000}];
+function renderSvc(){$('#svc').innerHTML=S.map((s,i)=>`<div class="card rv-in">${art(30+i*18,i)}<h3 style="margin-top:12px">${s.t}</h3><p>${s.d}</p><div class="meta"><span>⏳ ${s.tm}</span><span class="price">${fa(s.p)} تومان</span></div><button class="btn" data-o="${i}" style="width:100%">سفارش این خدمت</button></div>`).join('');
+$('#os').innerHTML=$('#rs').innerHTML=S.map((s,i)=>`<option value="${i}">${s.t}</option>`).join('');
+$('#os').innerHTML=S.map((s,i)=>`<option value="${i}">${s.t} — ${fa(s.p)} تومان</option>`).join('');}
+renderSvc();
+$('#heroArt').innerHTML=art(28,0);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){$('#os').value=b.dataset.o;location.hash='order';route()}});
+/* gallery */
+const P=[...Array(8)].map((_,i)=>({t:['پرتره‌ی غروب','لبخند صبح','عکس خانوادگی قدیمی','قاب نوستالژی','آسمان نارنجی','عروسک و چای','دورهمی بهاری','رؤیای کاغذی'][i],c:['روتوش','روتوش','ترمیم','ترمیم','رنگ‌آمیزی','رنگ‌آمیزی','هنری','هنری'][i],h:15+i*22}));
+const C=['همه','روتوش','ترمیم','رنگ‌آمیزی','هنری'];let cur='همه';
+$('#tabs').innerHTML=C.map(c=>`<button class="tab${c==cur?' on':''}">${c}</button>`).join('');
+function rp(){$('#pf').innerHTML=P.map((p,i)=>({...p,i})).filter(p=>cur=='همه'||p.c==cur).map(p=>`<div class="card tile" data-i="${p.i}">${art(p.h,p.i%3)}<b>${p.t}</b></div>`).join('')}
+rp();
+$('#tabs').onclick=e=>{if(e.target.tagName!='BUTTON')return;cur=e.target.textContent;[...$('#tabs').children].forEach(b=>b.classList.toggle('on',b==e.target));rp()};
+$('#pf').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;const p=P[t.dataset.i];$('#lbc').innerHTML=art(p.h,t.dataset.i%3)+`<h3 style="margin-top:12px">${p.t}</h3><p style="color:var(--mute)">دسته: ${p.c}</p>`;$('#lb').classList.add('show')};
+/* compare */
+const K=[{n:'روتوش پوست',h:25,c:'پوستی که انگار از اول هم همین‌قدر آرام بود.'},{n:'اصلاح رنگ',h:200,c:'رنگ‌ها که برگشتند، خاطره هم لبخند زد.'},{n:'ترمیم قدیمی',h:40,c:'قاب کهنه‌ی مادربزرگ، دوباره روشن شد.'}];
+let ki=0;
+function setK(i){ki=i;$('#aft').innerHTML=art(K[i].h,i);$('#bef').innerHTML=art(K[i].h,i);$('#cap').textContent=K[i].c;[...$('#ctabs').children].forEach((b,j)=>b.classList.toggle('on',i==j));setP(50)}
+function setP(v){$('#rng').value=v;$('#cmp').style.setProperty('--p',v+'%')}
+$('#ctabs').innerHTML=K.map((k,i)=>`<button class="tab" data-k="${i}">${k.n}</button>`).join('');
+$('#ctabs').onclick=e=>{if(e.target.dataset.k!=null)setK(+e.target.dataset.k)};
+$('#rng').oninput=e=>{$('#cmp').classList.remove('t');setP(e.target.value)};
+$('#flip').onclick=()=>{$('#cmp').classList.add('t');setP(+$('#rng').value>50?0:100)};
+setK(0);
+/* reviews */
+let R=store.get('rg_rv',[{n:'مریم احمدی',s:0,r:5,t:'عکس مادربزرگم رو چنان زنده کردن که اشکم درآمد. ممنونم!'},{n:'امیر کاظمی',s:1,r:5,t:'رنگ و نور عکس‌های سفرمون شد همون حس واقعی.'},{n:'سارا نوری',s:2,r:4,t:'سریع، مهربان و دقیق. حتماً دوباره سفارش می‌دهم.'}]);
+let rate=5;
+function rr(){$('#rvl').innerHTML=R.map(r=>`<div class="card"><div class="stars">${'★'.repeat(r.r)+'☆'.repeat(5-r.r)}</div><p style="color:var(--ink)">«${r.t.replace(/</g,'&lt;')}»</p><small style="color:var(--cop)">${r.n.replace(/</g,'&lt;')} · ${(r.sv||(S[r.s]||{}).t||'').replace(/</g,'&lt;')}</small></div>`).join('')}
+function rst(){$('#st').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=rate?'on':''}" data-r="${i}" aria-label="${fa(i)} ستاره">★</button>`).join('')}
+$('#st').onclick=e=>{if(e.target.dataset.r){rate=+e.target.dataset.r;rst()}};rr();rst();
+$('#rf').onsubmit=e=>{e.preventDefault();const n=$('#rn').value.trim(),t=$('#rt').value.trim();
+if(n.length<2||t.length<8){$('#re').textContent='لطفاً نام و چند جمله از دل‌تان بنویسید.';return}
+$('#re').textContent='';R.unshift({n,s:+$('#rs').value,r:rate,t});postJ('/reviews',{name:n,service:S[+$('#rs').value].t,rating:rate,text:t});store.set('rg_rv',R);rr();e.target.reset();toast('نظر گرم شما ثبت شد، سپاس 🧡')};
+/* order */
+$('#of_f').onchange=e=>{const f=e.target.files[0],p=$('#pv');if(f&&f.type.startsWith('image/')){p.src=URL.createObjectURL(f);p.hidden=false}else p.hidden=true};
+const okPhone=v=>/^09\d{9}$/.test(en(v.trim())),okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+$('#of').onsubmit=e=>{e.preventDefault();const f=[['#on',v=>v.trim().length>=3,'نام کامل‌تان را بنویسید'],['#op',okPhone,'شماره موبایل معتبر نیست (مثل ۰۹۱۲۳۴۵۶۷۸۹)'],['#oe',okMail,'ایمیل درست به نظر نمی‌رسد']];let bad=0;
+f.forEach(([s,fn,m])=>{const ok=fn($(s).value);$(s).nextElementSibling.textContent=ok?'':m;if(!ok)bad++});
+const has=$('#of_f').files.length||$('#ol').value.trim();$('#oerr').textContent=has?'':'یک تصویر بفرستید یا پیوند پروژه را بگذارید.';
+if(bad||!has)return;
+const s=S[$('#os').value];postJ('/orders',{service:s.t,name:$('#on').value,phone:en($('#op').value),email:$('#oe').value,link:$('#ol').value,file:($('#of_f').files[0]||{}).name||'',note:$('#ot').value});$('#otxt').textContent=`«${s.t}» برای ${$('#on').value.trim()} ثبت شد. کد پیگیری: RG-${fa(Math.floor(10000+Math.random()*89999))}. به‌زودی با شما تماس می‌گیریم.`;
+$('#of').style.display='none';$('#ook').classList.add('show')};
+$('#again').onclick=()=>{$('#ook').classList.remove('show');$('#of').reset();$('#pv').hidden=true;$('#of').style.display=''};
+/* auth */
+let mode='in',user=store.get('rg_user',null);
+function ru(){$('#user').innerHTML=user?`<span style="font-weight:500">🌷 سلام، ${user.n.replace(/</g,'&lt;')}</span> <button class="btn o" id="lo">خروج</button>`:'<button class="btn o" id="loginBtn">ورود / عضویت</button>'}
+function am(m){mode=m;document.querySelectorAll('#au .tab').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('#anw').style.display=m=='up'?'':'none';$('#asub').textContent=m=='up'?'ساخت حساب رنگو':'ورود به رنگو';$('#aerr').textContent=''}
+document.addEventListener('click',e=>{if(e.target.id=='loginBtn'){am('in');$('#au').classList.add('show')}
+if(e.target.id=='lo'){user=null;store.set('rg_user',null);ru();toast('به امید دیدار دوباره 🌙')}
+if(e.target.dataset.m)am(e.target.dataset.m);
+if(e.target.dataset.close!=null||e.target.classList.contains('ov'))document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'))});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'))});
+$('#af').onsubmit=e=>{e.preventDefault();const n=$('#an').value.trim();let m='';
+if(mode=='up'&&n.length<2)m='نام‌تان را بنویسید.';else if(!okPhone($('#ap').value))m='شماره موبایل معتبر نیست.';else if(!okMail($('#ae').value))m='ایمیل معتبر نیست.';
+$('#aerr').textContent=m;if(m)return;
+if(mode=='in'){const sv=store.get('rg_acc',{}),a=sv[en($('#ap').value)];if(!a||a.e!=$('#ae').value.trim().toLowerCase()){$('#aerr').textContent='حسابی با این مشخصات پیدا نشد؛ از «عضویت» شروع کنید.';return}user={n:a.n}}
+else{const sv=store.get('rg_acc',{});sv[en($('#ap').value)]={n,e:$('#ae').value.trim().toLowerCase()};store.set('rg_acc',sv);user={n}}
+store.set('rg_user',user);ru();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));e.target.reset();toast(`${user.n} عزیز، به رنگو خوش آمدی 🌸`)};
+ru();am('in');
+/* slider */
+const SL=[{h:28,b:'ترمیم و رنگ‌آمیزی',t:'خاطره‌هایت شایسته‌ی رنگ‌اند',d:'با رنگو، عکس‌های کمرنگ‌شده دوباره جان می‌گیرند.'},{h:200,b:'رنگ و نور',t:'نور را به قاب برگردان',d:'گاهی یک تنظیم ساده‌ی نور، قصه‌ای تازه می‌سازد.'},{h:350,b:'روتوش پرتره',t:'تو زیباتر از آنی که فکر می‌کنی',d:'روتوشی که چهره را پنهان نمی‌کند، آشکارتر می‌کند.'},{h:45,b:'پیشنهاد ویژه',t:'مشاوره‌ی اول، هدیه‌ی ما',d:'عکس‌تان را بفرستید؛ نظر رایگان ما با لبخند منتظرتان است.'}];
+let si=0,sT;
+$('#sl').innerHTML=SL.map((s,i)=>`<div class="sd"><div><span class="bdg">${s.b}</span><h3>${s.t}</h3><p>${s.d}</p><a class="btn" href="#order">ثبت سفارش</a></div>${art(s.h,i)}</div>`).join('')+'<button class="ar" style="right:10px" aria-label="قبلی">›</button><button class="ar" style="left:10px" aria-label="بعدی">‹</button><div class="sn">'+SL.map(()=>'<button></button>').join('')+'</div>';
+function go(n){si=(n+SL.length)%SL.length;document.querySelectorAll('.sd').forEach((e,i)=>e.classList.toggle('on',i==si));document.querySelectorAll('.sn button').forEach((e,i)=>e.classList.toggle('on',i==si))}
+const ars=document.querySelectorAll('.ar');ars[0].onclick=()=>go(si-1);ars[1].onclick=()=>go(si+1);
+document.querySelectorAll('.sn button').forEach((b,i)=>b.onclick=()=>go(i));
+function auto(){clearInterval(sT);sT=setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('studio'))go(si+1)},5500)}
+$('#sl').onmouseenter=()=>clearInterval(sT);$('#sl').onmouseleave=auto;go(0);auto();
+/* routing: home / studio */
+let lastSt=null;
+function route(){const h=decodeURIComponent(location.hash.slice(1)),st=['studio','compare','order'].includes(h),ch=lastSt!==st,rt=document.documentElement;lastSt=st;document.body.classList.toggle('studio',st);
+if(ch){const mn=$('main');mn.classList.remove('vw');void mn.offsetWidth;mn.classList.add('vw');rt.style.scrollBehavior='auto'}
+const el=h&&h!='studio'&&h!='home'?document.getElementById(h):null,b=ch?'auto':'smooth';
+if(el)el.scrollIntoView({behavior:b});else scrollTo({top:0,behavior:b});
+if(ch)requestAnimationFrame(()=>rt.style.scrollBehavior='')}
+addEventListener('hashchange',route);route();
+/* sync with server */
+if(API){fetch(API+'/services').then(r=>r.json()).then(a=>{if(Array.isArray(a)&&a.length){S.splice(0,S.length,...a.map(x=>({t:x.title,d:x.desc,tm:x.time,p:+x.price})));renderSvc();document.querySelectorAll('#svc .rv-in').forEach(e=>e.classList.remove('rv-in'))}}).catch(()=>{});
+fetch(API+'/reviews').then(r=>r.json()).then(a=>{if(Array.isArray(a)){R=a.map(x=>({n:x.name,sv:x.service,r:x.rating,t:x.text}));rr()}}).catch(()=>{})}
+/* theme toggle */
+const RT=document.documentElement,isDark=()=>RT.dataset.theme?RT.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function paintT(){$('#th').textContent=isDark()?'☀️':'🌙'}
+const svT=store.get('rg_theme',null);if(svT)RT.dataset.theme=svT;paintT();
+$('#th').onclick=()=>{const t=isDark()?'light':'dark';RT.dataset.theme=t;store.set('rg_theme',t);paintT();toast(t=='dark'?'تم تاریکِ گرم فعال شد 🌙':'تم روشن و شاد فعال شد ☀️')};
+/* extras */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement;$('#bar').style.transform=`scaleX(${Math.min(1,scrollY/(h.scrollHeight-innerHeight||1))})`})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('v');io.unobserve(t);setTimeout(()=>t.classList.remove('rv-in','v'),1000)}}),{threshold:.12});
+document.querySelectorAll('.rv-in').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
